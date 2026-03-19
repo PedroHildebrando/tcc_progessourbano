@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro</title>
+
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap');
+   
+    *{
+        box-sizing: border-box;
+    }
+   
+    body{
+        font-family: 'Open Sans', sans-serif;
+        background: linear-gradient(135deg, #5ce1e6, #7ed957);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        margin:0;
+        overflow:hidden;
+    }
+   
+    /* topo estilo bandeira */
+    body::before{
+        content:"";
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:6px;
+        background: linear-gradient(90deg, #7ed957, #ffbd59, #5ce1e6);
+    }
+   
+    /* container */
+    .container{
+        width:100%;
+        max-width:420px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 20px 40px rgba(0,0,0,0.2);
+        text-align:center;
+        animation: subir 0.6s ease;
+    }
+   
+    /* animação */
+    @keyframes subir{
+        from{
+            opacity:0;
+            transform:translateY(30px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+   
+    h1{
+        margin-bottom:20px;
+        color:#2c3e50;
+        font-weight:600;
+    }
+   
+    /* inputs */
+    .input-box{
+        position:relative;
+        margin:12px 0;
+    }
+   
+    .input-box input{
+        width:100%;
+        padding:14px 14px 14px 42px;
+        border-radius:30px;
+        border:2px solid #e0e0e0;
+        background:#f9f9f9;
+        transition:0.3s;
+        font-size:14px;
+    }
+   
+    /* efeito INSANO */
+    .input-box input:focus{
+        border-color:#5ce1e6;
+        background:#fff;
+        box-shadow:0 0 10px rgba(92,225,230,0.4);
+        transform:scale(1.02);
+        outline:none;
+    }
+   
+    .input-box i{
+        position:absolute;
+        left:14px;
+        top:50%;
+        transform:translateY(-50%);
+        color:#5ce1e6;
+        font-size:18px;
+    }
+   
+    /* botão */
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:30px;
+        background: linear-gradient(135deg, #7ed957, #4CAF50);
+        color:white;
+        font-size:15px;
+        margin-top:15px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+   
+    /* efeito botão */
+    button:hover{
+        transform:scale(1.03);
+        box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+   
+    /* link */
+    .link a{
+        color:#5ce1e6;
+        text-decoration:none;
+        font-weight:600;
+    }
+   
+    .link{
+        margin-top:15px;
+    }
+   
+    /* texto BR */
+    .brasil{
+        font-size:12px;
+        color:#666;
+        margin-top:10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Criar Conta</h1>
+
+<div class="input-box">
+<i class='bx bx-user'></i>
+<input id="nome_usuario" placeholder="Usuário">
+</div>
+
+<div class="input-box">
+<i class='bx bx-envelope'></i>
+<input id="email_usuario" placeholder="Email">
+</div>
+
+<div class="input-box">
+<i class='bx bx-phone'></i>
+<input id="telefone_usuario" placeholder="Telefone">
+</div>
+
+<div class="input-box">
+<i class='bx bx-map'></i>
+<input id="cep_usuario" placeholder="CEP">
+</div>
+
+<div class="input-box">
+<i class='bx bx-lock-alt'></i>
+<input id="senha_usuario" type="password" placeholder="Senha">
+</div>
+
+<div class="input-box">
+<i class='bx bx-lock-alt'></i>
+<input id="confirmar_senha" type="password" placeholder="Confirmar senha">
+</div>
+
+<button class="btn_cadastrar">Cadastrar</button>
+
+<div class="link">
+<a href="login.html">Já tem conta? Login</a>
+</div>
+
+</div>
+
+<script>
+document.querySelector(".btn_cadastrar").addEventListener("click", async function(e){
+    e.preventDefault();
+
+    const nome_usuario = document.getElementById("nome_usuario").value;
+    const email_usuario = document.getElementById("email_usuario").value;
+    const telefone_usuario = document.getElementById("telefone_usuario").value;
+    const cep_usuario = document.getElementById("cep_usuario").value;
+    const senha_usuario = document.getElementById("senha_usuario").value;
+    const confirmar_senha = document.getElementById("confirmar_senha").value;
+
+    if(senha_usuario !== confirmar_senha){
+        alert("Senhas não coincidem!");
+        return;
+    }
+
+    await fetch("http://localhost:3000/cadastrarusuarios",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            nome_usuario,
+            email_usuario,
+            telefone_usuario,
+            cep_usuario,
+            senha_usuario
+        })
+    });
+
+    alert("Cadastro realizado!");
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

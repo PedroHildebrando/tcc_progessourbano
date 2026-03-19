@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Usuários</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap');
+   
+    *{
+        box-sizing: border-box;
+    }
+   
+    body{
+        font-family: 'Open Sans', sans-serif;
+        background: linear-gradient(135deg, #5ce1e6, #7ed957);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        margin:0;
+        overflow:hidden;
+    }
+   
+    /* topo estilo bandeira */
+    body::before{
+        content:"";
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:6px;
+        background: linear-gradient(90deg, #7ed957, #ffbd59, #5ce1e6);
+    }
+   
+    /* container */
+    .container{
+        width:100%;
+        max-width:420px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 20px 40px rgba(0,0,0,0.2);
+        text-align:center;
+        animation: subir 0.6s ease;
+    }
+   
+    /* animação */
+    @keyframes subir{
+        from{
+            opacity:0;
+            transform:translateY(30px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+   
+    h1{
+        margin-bottom:20px;
+        color:#2c3e50;
+        font-weight:600;
+    }
+   
+    /* inputs */
+    .input-box{
+        position:relative;
+        margin:12px 0;
+    }
+   
+    .input-box input{
+        width:100%;
+        padding:14px 14px 14px 42px;
+        border-radius:30px;
+        border:2px solid #e0e0e0;
+        background:#f9f9f9;
+        transition:0.3s;
+        font-size:14px;
+    }
+   
+    /* efeito INSANO */
+    .input-box input:focus{
+        border-color:#5ce1e6;
+        background:#fff;
+        box-shadow:0 0 10px rgba(92,225,230,0.4);
+        transform:scale(1.02);
+        outline:none;
+    }
+   
+    .input-box i{
+        position:absolute;
+        left:14px;
+        top:50%;
+        transform:translateY(-50%);
+        color:#5ce1e6;
+        font-size:18px;
+    }
+   
+    /* botão */
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:30px;
+        background: linear-gradient(135deg, #7ed957, #4CAF50);
+        color:white;
+        font-size:15px;
+        margin-top:15px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+   
+    /* efeito botão */
+    button:hover{
+        transform:scale(1.03);
+        box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+   
+    /* link */
+    .link a{
+        color:#5ce1e6;
+        text-decoration:none;
+        font-weight:600;
+    }
+   
+    .link{
+        margin-top:15px;
+    }
+   
+    /* texto BR */
+    .brasil{
+        font-size:12px;
+        color:#666;
+        margin-top:10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Usuários</h1>
+
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Email</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody id="tabelaUsuarios"></tbody>
+</table>
+
+<button onclick="logout()">Sair</button>
+
+</div>
+
+<script>
+async function carregarUsuarios(){
+    const res = await fetch("http://localhost:3000/verusuarios");
+    const usuarios = await res.json();
+
+    const tabela = document.getElementById("tabelaUsuarios");
+    tabela.innerHTML = "";
+
+    usuarios.forEach(user => {
+        tabela.innerHTML += `
+        <tr>
+            <td>${user.nome_usuario}</td>
+            <td>${user.email_usuario}</td>
+            <td><button onclick="deletar(${user.id})">X</button></td>
+        </tr>`;
+    });
+}
+
+async function deletar(id){
+    await fetch(`http://localhost:3000/deletarusuarios?id=${id}`,{
+        method:"DELETE"
+    });
+    carregarUsuarios();
+}
+
+function logout(){
+    localStorage.removeItem("usuario");
+    window.location.href = "login.html";
+}
+
+carregarUsuarios();
+</script>
+
+</body>
+</html>
